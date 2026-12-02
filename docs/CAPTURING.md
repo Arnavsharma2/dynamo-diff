@@ -1,5 +1,11 @@
 # Capture recipe and manifests
 
+## Explain recompiles in one run
+
+Open a Python script in VS Code, select its PyTorch interpreter, and run **Dynamo Diff: Explain Recompiles**. Accept the first-run installation prompt to add the analyzer and tlparse. Failed guards appear in Problems at the compiled function in the entry script. All recorded guard reasons also appear in Output. Run again after an edit and choose **Compare with Previous Run**.
+
+From a terminal in your project, install `dynamo-diff[capture]` and run `dynamo-diff record script.py`. Arguments after the script name are passed to the workload. The JSON receipt on stdout includes the capture ID, failed guards and workload exit status. Workload and converter output go to stderr. Use `--python` before the script to select a different workload interpreter.
+
 ## Use the controlled recipe first
 
 From the checkout, with the fixture extra installed under the pinned toolchain:
@@ -15,7 +21,7 @@ Output directories must be new. Both generators refuse to overwrite retained cap
 
 ## Capture your application
 
-Use PyTorch 2.14.0 and tlparse 0.4.3 for this adapter. Before the diagnostic run, copy the exact source files and record their paths and SHA-256 hashes. Record the Git revision and dirty patch hash when available. Keep ordered input descriptions, seed, compiler backend/options, grad/eval mode, device and cache policy.
+Use PyTorch 2.14.0 or 2.15.0 and tlparse 0.4.3 for this adapter. Before the diagnostic run, copy the exact source files and record their paths and SHA-256 hashes. Record the Git revision and dirty patch hash when available. Keep ordered input descriptions, seed, compiler backend/options, grad/eval mode, device and cache policy.
 
 Run your normal application command with `TORCH_TRACE` pointing to a new directory. For example, substitute your actual workload for `your_workload.py`:
 

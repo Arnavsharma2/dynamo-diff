@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Record a Python script, inspect failed guards in Problems, and compare the next run.
+- Import PyTorch 2.15.0 single-process traces and retain 2.14.0 support.
+
 ## VS Code extension 0.1.3 — September 7, 2026
 
 - Update Marketplace setup instructions to install the analyzer from PyPI. Runtime code and the icon are unchanged from 0.1.2.

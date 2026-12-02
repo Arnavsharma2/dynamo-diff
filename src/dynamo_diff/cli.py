@@ -23,6 +23,10 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--version", action="version", version=f"dynamo-diff {__version__}")
     result.add_argument("--store", type=Path, default=Path(os.environ.get("DYNAMO_DIFF_STORE", ".dynamo-diff")))
     sub = result.add_subparsers(dest="command", required=True)
+    record = sub.add_parser("record", help="Execute a local Python script and import its compiler trace")
+    record.add_argument("--python", default=sys.executable, help="Workload interpreter (defaults to the analyzer interpreter)")
+    record.add_argument("script", type=Path)
+    record.add_argument("arguments", nargs=argparse.REMAINDER)
     import_command = sub.add_parser("import", help="Import an existing tlparse report; does not execute a workload")
     import_command.add_argument("report", type=Path)
     import_command.add_argument("--manifest", type=Path)
@@ -55,7 +59,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     store = Store(args.store)
     try:
-        if args.command == "import":
+        if args.command == "record":
+            from .record import record
+            output = record(store, args.script, args.python, args.arguments)
+        elif args.command == "import":
             output = capture_summary(store.import_trace(args.report, manifest_path=args.manifest))
         elif args.command == "analyze":
             capture = store.load(args.capture_id)

@@ -1,6 +1,6 @@
 # Install Dynamo Diff
 
-Install the VS Code extension **0.1.3** from [Marketplace](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff), and install the Python analyzer **0.1.1** from [PyPI](https://pypi.org/project/dynamo-diff/). The extension requires the separately installed Python analyzer. The earlier **0.1.0** [GitHub release](https://github.com/Arnavsharma2/dynamo-diff/releases/tag/v0.1.0) remains available with its source archive, build evidence and `SHA256SUMS`.
+Install [Dynamo Diff for VS Code](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff). The single-run command requires analyzer 0.2.0 with its capture extra.
 
 Python 3.13 is the tested setup on macOS and Linux. The package declares Python 3.11 or newer, but other versions and Windows have not been verified. Inspecting saved captures needs neither PyTorch nor a GPU.
 
@@ -19,7 +19,7 @@ The `mcp` extra enables the local agent server. Omit `[mcp]` if you only need th
 ## VS Code extension
 
 1. Install **Dynamo Diff**, published by **Dynamo Diff**, from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff). Its exact identifier is `dynamo-diff.dynamo-diff`. From a terminal with the VS Code CLI configured, you can use `code --install-extension dynamo-diff.dynamo-diff`.
-2. Set **Dynamo Diff: Python Path** (`dynamoDiff.pythonPath`) to the absolute path of the virtual environment's Python, such as `/your/project/.venv/bin/python`. Preserve the virtual-environment path instead of resolving its symlink to the base interpreter.
+2. Select your workload interpreter in the Python extension. Run **Dynamo Diff: Explain Recompiles** to install the capture tools and record the active script. To use a separate analyzer, set **Dynamo Diff: Python Path** (`dynamoDiff.pythonPath`) to the absolute path of the virtual environment's Python, such as `/your/project/.venv/bin/python`. Preserve the virtual-environment path instead of resolving its symlink to the base interpreter.
 3. In a trusted workspace, run **Dynamo Diff: Import Capture** for each saved report directory and its manifest, then **Dynamo Diff: Compare Captures**.
 4. Expand **Dynamo Diff** in Explorer to open the comparison table, captured source or original guard evidence.
 

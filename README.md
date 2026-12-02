@@ -4,6 +4,12 @@ Compare two recorded PyTorch Dynamo runs and inspect the compiler evidence behin
 
 [Install from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff) · [Python package on PyPI](https://pypi.org/project/dynamo-diff/) · [Setup instructions](docs/INSTALL.md) · [Compatibility](docs/COMPATIBILITY.md)
 
+## Explain recompiles in one run
+
+Open a Python script in VS Code, select its PyTorch interpreter, and run **Dynamo Diff: Explain Recompiles**. Accept the first-run installation prompt to add the analyzer and tlparse. Failed guards appear in Problems at the compiled function in the entry script. All recorded guard reasons also appear in Output. Run again after an edit and choose **Compare with Previous Run**.
+
+From a terminal in your project, install `dynamo-diff[capture]` and run `dynamo-diff record script.py`. Arguments after the script name are passed to the workload. The JSON receipt on stdout includes the capture ID, failed guards and workload exit status. Workload and converter output go to stderr. Use `--python` before the script to select a different workload interpreter.
+
 ## What a comparison tells you
 
 - Completed compilations, explicit recompilations, failures, no-graph outcomes, graph breaks, limits, and unknowns stay separate.

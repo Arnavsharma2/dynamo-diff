@@ -556,7 +556,7 @@
       "type": "string"
     },
     "adapter_version": {
-      "default": "tlparse-0.4.3-torch-2.14-log3-v4",
+      "default": "tlparse-0.4.3-torch-2.14-2.15-log3-v5",
       "title": "Adapter Version",
       "type": "string"
     },

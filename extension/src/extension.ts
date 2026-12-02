@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { execFile } from 'node:child_process';
 import * as path from 'node:path';
+import { recorder, interpreters } from './record';
 
 type Counts = Record<string, number>;
 type Source = { relative_path: string | null; captured_path: string | null; function: string | null; qualified_name: string | null; first_line: number | null };
@@ -8,7 +9,7 @@ type Group = { id: string; source: Source; counts: Counts; evidence_ids: string[
 type Row = { match_status: string; match_method: string; baseline: Group[]; candidate: Group[]; baseline_counts: Counts; candidate_counts: Counts };
 type Comparison = { id: string; baseline_id: string; candidate_id: string; capture_validity: Record<string, { artifact_structure: string; workload_completion: string }>; workload_comparability: string; baseline_counts: Counts; candidate_counts: Counts; functions: Row[]; notices: { code: string; message: string }[]; performance_conclusion: string };
 type Receipt = { capture_id: string; counts: Counts; capture_validity: Record<string, string> };
-type SavedCapture = { id: string; label: string };
+type SavedCapture = { id: string; label: string; entry?: string };
 type SourceResult = { text: string; relative_path: string | null; first_line: number | null; sha256: string };
 type EvidenceResult = { text: string; artifact: string; sha256: string; record_line: number | null; truncated: boolean; next_offset: number | null; total_chars: number };
 
@@ -51,7 +52,8 @@ export class Runner {
         }
         if (token?.isCancellationRequested) { throw new vscode.CancellationError(); }
         const config = vscode.workspace.getConfiguration('dynamoDiff');
-        const python = config.get<string>('pythonPath', 'python3');
+        const resource = vscode.window.activeTextEditor?.document.uri ?? vscode.workspace.workspaceFolders?.[0]?.uri;
+        const python = config.get<string>('pythonPath') || (resource ? (await interpreters(resource)).analyzer : 'python3');
         const store = config.get<string>('storePath') || vscode.Uri.joinPath(this.context.storageUri ?? this.context.globalStorageUri, 'captures').fsPath;
         const cwd = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
         return new Promise<T>((resolve, reject) => {
@@ -180,6 +182,14 @@ export function activate(context: vscode.ExtensionContext) {
         }));
     };
 
+    const remember = async (id: string, label: string, entry?: string) => {
+        const previous = entry ? captures.find(c => c.entry === entry)?.id : undefined;
+        captures = [{ id, label, entry }, ...captures.filter(c => c.id !== id)].slice(0, 100);
+        await context.workspaceState.update('captures', captures);
+        return previous;
+    };
+    register('dynamoDiff.explainRecompiles', recorder(context, remember));
+
     register('dynamoDiff.importCapture', async (input?: { reportPath: string; manifestPath?: string }) => {
         let reportPath = input?.reportPath;
         let manifestPath = input?.manifestPath;
@@ -199,8 +209,7 @@ export function activate(context: vscode.ExtensionContext) {
         const receipt = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'Importing Dynamo capture', cancellable: true },
             (_, token) => runner.run<Receipt>(args, token));
         const label = path.basename(path.dirname(reportPath)) + ' / ' + path.basename(reportPath);
-        captures = [{ id: receipt.capture_id, label }, ...captures.filter(c => c.id !== receipt.capture_id)].slice(0, 100);
-        await context.workspaceState.update('captures', captures);
+        await remember(receipt.capture_id, label);
         void vscode.window.showInformationMessage(`Imported ${label}: ${receipt.counts.completed} completed compilations, ${receipt.counts.confirmed_successful_recompilations} confirmed recompilations.`);
         return receipt;
     });

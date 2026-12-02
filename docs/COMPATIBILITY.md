@@ -5,7 +5,7 @@
 | Component | Tested version / role |
 |---|---|
 | CPython | 3.13.2 locally on macOS arm64; hosted 3.13.14/3.13.15 on macOS arm64 and 3.13.15 on Linux x64 |
-| PyTorch | 2.14.0, source commit `08187d9e0fba026dc8217405802ab5381dc88d90` |
+| PyTorch | 2.15.0 and 2.14.0 (2.14.0 source commit `08187d9e0fba026dc8217405802ab5381dc88d90`) |
 | Transformers | 5.10.1, full CPU `generate()` static-cache case study |
 | tlparse | Published package 0.4.3; `raw.jsonl` export and linked payloads |
 | Dynamo metrics | `log_format_version=3` |
@@ -48,6 +48,6 @@ MCP returns truncation flags and a next offset for function/evidence pages. It a
 
 ## Versions and invalidation
 
-Public schema version is `1`; the current adapter normalization revision is `tlparse-0.4.3-torch-2.14-log3-v4` and comparison rules are version `4`. Capture identity hashes imported artifacts, manifest, adapter, schema and source-analysis options. Comparison identity adds both capture IDs, the comparison-rule version, explicit source map and source-analysis/diff limits. Changing those inputs creates a different identity; do not reuse hard-coded demonstration IDs across adapter revisions. The normalized capture is cached; comparisons are currently recomputed and carry deterministic identities rather than a persisted result cache.
+Public schema version is `1`; the current adapter normalization revision is `tlparse-0.4.3-torch-2.14-2.15-log3-v5` and comparison rules are version `4`. Capture identity hashes imported artifacts, manifest, adapter, schema and source-analysis options. Comparison identity adds both capture IDs, the comparison-rule version, explicit source map and source-analysis/diff limits. Changing those inputs creates a different identity; do not reuse hard-coded demonstration IDs across adapter revisions. The normalized capture is cached; comparisons are currently recomputed and carry deterministic identities rather than a persisted result cache.
 
 Stored artifacts and normalized metadata are hash-checked when read. This detects accidental local modification; it is not a cryptographic signature from an independent observer. Completion declarations are also declarations, not independent proof that all intended work ran.

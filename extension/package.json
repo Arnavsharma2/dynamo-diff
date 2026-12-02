@@ -1,8 +1,8 @@
 {
   "name": "dynamo-diff",
   "displayName": "Dynamo Diff",
-  "description": "Compare PyTorch Dynamo captures and inspect source-linked compiler evidence.",
-  "version": "0.1.3",
+  "description": "Find out why torch.compile recompiled a Python function, see failed guards in Problems, and compare saved runs.",
+  "version": "0.2.0",
   "icon": "images/icon.png",
   "publisher": "dynamo-diff",
   "license": "MIT",
@@ -46,6 +46,11 @@
   "contributes": {
     "commands": [
       {
+        "command": "dynamoDiff.explainRecompiles",
+        "title": "Dynamo Diff: Explain Recompiles",
+        "enablement": "isWorkspaceTrusted && resourceScheme == file && resourceExtname == .py"
+      },
+      {
         "command": "dynamoDiff.importCapture",
         "title": "Dynamo Diff: Import Capture",
         "icon": "$(add)"
@@ -86,7 +91,7 @@
     "viewsWelcome": [
       {
         "view": "dynamoDiff.results",
-        "contents": "Compare recorded PyTorch compilation behavior.\n[Import a capture](command:dynamoDiff.importCapture)\n[Compare captures](command:dynamoDiff.compareCaptures)"
+        "contents": "[Explain recompiles in the active Python file](command:dynamoDiff.explainRecompiles)\n[Import a saved capture](command:dynamoDiff.importCapture)\n[Compare captures](command:dynamoDiff.compareCaptures)"
       }
     ],
     "menus": {
@@ -118,9 +123,9 @@
       "properties": {
         "dynamoDiff.pythonPath": {
           "type": "string",
-          "default": "python3",
+          "default": "",
           "scope": "machine-overridable",
-          "description": "Python executable with dynamo-diff installed. Paths containing spaces are supported."
+          "description": "Optional Python executable for the analyzer. Defaults to the selected Python environment. Recorded scripts use the selected environment when available."
         },
         "dynamoDiff.storePath": {
           "type": "string",

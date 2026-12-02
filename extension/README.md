@@ -1,20 +1,23 @@
 # Dynamo Diff for VS Code
 
-Compare two saved PyTorch Dynamo runs, inspect which functions recompiled, and open the captured source and original guard evidence behind each change.
+See why `torch.compile` recompiled a function while your Python script was running.
 
-## Set up the Python analyzer
+1. Open a Python file that calls `torch.compile` and select its PyTorch environment in VS Code.
+2. Run **Dynamo Diff: Explain Recompiles** from the Command Palette. On first use, choose **Install** to add the analyzer and trace converter to the displayed Python environment.
+3. Open **Problems** and select the failed guard to jump to the compiled function in the entry script. **Output → Dynamo Diff** contains the workload logs and findings for other modules.
+4. Edit the script and run the command again. **Compare with Previous Run** opens the before/after evidence.
 
-The extension uses the local Dynamo Diff Python CLI. Install it from [PyPI](https://pypi.org/project/dynamo-diff/):
+For example, running a statically compiled function on batch sizes 3 and 4 can produce this diagnostic:
 
-```sh
-python3.13 -m venv .venv
-.venv/bin/python -m pip install dynamo-diff
-.venv/bin/dynamo-diff --version
+```text
+forward recompiled: 0/0: tensor 'x' size mismatch at index 0. expected 3, actual 4
 ```
 
-In VS Code settings, set **Dynamo Diff: Python Path** (`dynamoDiff.pythonPath`) to the full path of that virtual environment's Python executable, such as `/your/project/.venv/bin/python`. Keep the virtual-environment path intact rather than resolving its symlink to the base interpreter.
+The command executes the saved file in a trusted workspace, using its workspace folder as the working directory. Entry-file diagnostics clear when you edit. Record a single-process workload with PyTorch 2.14.0 or 2.15.0. For scripts requiring arguments use `dynamo-diff record script.py arg1 arg2` in a terminal.
 
-Python 3.13 and VS Code 1.132.1 are tested on macOS and Linux. Other Python/editor versions and Windows have not been verified. PyTorch and a GPU are not needed to inspect saved captures. The tested adapter accepts PyTorch 2.14.0 / tlparse 0.4.3 report bundles.
+## Python environments
+
+The selected Python environment runs the workload. To keep the analyzer in a separate environment, install `dynamo-diff[capture]==0.2.0` there and set **Dynamo Diff: Python Path** to its Python executable. Saved report inspection needs only `dynamo-diff` and works without PyTorch or a GPU.
 
 ## Compare captures
 

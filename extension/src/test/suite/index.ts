@@ -163,6 +163,30 @@ export async function run(): Promise<void> {
         }
     }
     checks.push('pre-cancelled operation');
+    if (process.env.DYNAMO_DIFF_LIVE_TEST === '1') {
+        const folder = vscode.workspace.workspaceFolders![0].uri;
+        const uri = vscode.Uri.joinPath(folder, 'batch size.py');
+        const original = await fs.readFile(path.join(project, 'tests/workloads/batch_size.py'), 'utf8');
+        await fs.writeFile(uri.fsPath, original);
+        const doc = await vscode.workspace.openTextDocument(uri);
+        await vscode.window.showTextDocument(doc);
+        const changed = await vscode.commands.executeCommand<any>('dynamoDiff.explainRecompiles');
+        assert.equal(changed.counts.confirmed_recompilation_identities, 1);
+        const guard = vscode.languages.getDiagnostics(uri).find(d => d.source === 'Dynamo Diff');
+        assert.ok(guard?.message.includes('expected 3, actual 4'));
+        assert.equal(doc.lineAt(guard!.range.start.line).text, '@torch.compile(backend="eager", dynamic=False)');
+        const edit = new vscode.WorkspaceEdit();
+        edit.replace(uri, new vscode.Range(doc.positionAt(0), doc.positionAt(original.length)), original.replace('["3", "4"]', '["3", "3"]'));
+        assert.ok(await vscode.workspace.applyEdit(edit));
+        assert.equal(vscode.languages.getDiagnostics(uri).filter(d => d.source === 'Dynamo Diff').length, 0);
+        const stable = await vscode.commands.executeCommand<any>('dynamoDiff.explainRecompiles');
+        assert.equal(stable.counts.completed, 1);
+        assert.equal(stable.findings.length, 0);
+        const pair = await vscode.commands.executeCommand<any>('dynamoDiff.compareCaptures', { baselineId: changed.capture_id, candidateId: stable.capture_id });
+        assert.equal(pair.baseline_counts.confirmed_successful_recompilations, 1);
+        assert.equal(pair.candidate_counts.confirmed_successful_recompilations, 0);
+        checks.push('real PyTorch recording, source diagnostic, edit invalidation, stable rerun and comparison');
+    }
     const result = { vscode: vscode.version, platform: process.platform,
         installation: process.env.DYNAMO_DIFF_EXPECT_INSTALLED ? 'vsix' : 'development',
         vsix_sha256: process.env.DYNAMO_DIFF_VSIX_SHA256,

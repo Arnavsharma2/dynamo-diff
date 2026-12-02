@@ -2,6 +2,7 @@ include LICENSE README.md requirements-test.lock requirements-dev.lock requireme
 graft docs
 graft fixtures
 graft tools
+recursive-include tests/workloads *.py
 graft benchmarks
 graft case_studies
 graft .github

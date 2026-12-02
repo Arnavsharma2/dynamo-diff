@@ -1,4 +1,4 @@
-"""tlparse 0.4.3 raw.jsonl export with PyTorch 2.14/log-format 3.
+"""tlparse 0.4.3 raw.jsonl export with PyTorch 2.14/2.15 and log-format 3.
 
 The format is implementation-defined. See docs/SEMANTICS.md for the evidence
 behind these rules and the distinction between processing and compilation.
@@ -311,8 +311,8 @@ def analyze_report(report: Path, *, capture_id: str | None = None, manifest: dic
         raise DynamoDiffError("unsupported_format", "Empty or unrecognized tlparse export")
     if not versions:
         notice("unverified_producer", "No PyTorch version evidence; compilation outcomes cannot be verified")
-    elif versions != {"2.14.0"}:
-        raise DynamoDiffError("unsupported_version", f"Supported PyTorch version is 2.14.0; observed {sorted(versions)}")
+    elif len(versions) != 1 or next(iter(versions)).split("+", 1)[0] not in {"2.14.0", "2.15.0"}:
+        raise DynamoDiffError("unsupported_version", f"Supported PyTorch versions are 2.14.0 and 2.15.0; observed {sorted(versions)}")
     capture.producer["pytorch_version"] = next(iter(versions)) if len(versions) == 1 else None
     # Fill source only within the same run-local frame; no cross-run numeric matching.
     frame_sources = {}

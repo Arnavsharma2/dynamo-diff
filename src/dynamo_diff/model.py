@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 SCHEMA_VERSION = "1"
-ADAPTER_VERSION = "tlparse-0.4.3-torch-2.14-log3-v4"
+ADAPTER_VERSION = "tlparse-0.4.3-torch-2.14-2.15-log3-v5"
 
 
 class Model(BaseModel):

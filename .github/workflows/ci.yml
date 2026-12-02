@@ -33,6 +33,8 @@ jobs:
         run: python -m pytest -q -o pythonpath= --import-mode=importlib benchmarks/agent_pilot
 
   editor:
+    env:
+      DYNAMO_DIFF_LIVE_TEST: "1"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,6 +52,11 @@ jobs:
           python -m venv .venv
           .venv/bin/python -m pip install --require-hashes -r requirements-test.lock
           .venv/bin/python -m pip install --no-deps --no-build-isolation .
+      - name: Verify live capture with a CPU-only PyTorch 2.15 installation
+        run: |
+          .venv/bin/python -m pip install tlparse==0.4.3
+          .venv/bin/python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/python tools/check_live_capture.py
       - name: Install pinned extension dependencies
         working-directory: extension
         run: npm ci
@@ -64,6 +71,6 @@ jobs:
       - name: Verify the installed VSIX
         working-directory: extension
         env:
-          DYNAMO_DIFF_VSIX: ${{ github.workspace }}/extension/dynamo-diff-0.1.3.vsix
+          DYNAMO_DIFF_VSIX: ${{ github.workspace }}/extension/dynamo-diff-0.2.0.vsix
           DYNAMO_DIFF_TEST_RESULT: ${{ github.workspace }}/artifacts/ci-installed-editor.json
         run: xvfb-run --auto-servernum npm test

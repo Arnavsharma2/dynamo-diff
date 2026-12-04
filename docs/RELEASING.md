@@ -1,6 +1,6 @@
 # Build and release checklist
 
-These instructions create installable artifacts. Python analyzer 0.1.0 uses [GitHub Releases](https://github.com/Arnavsharma2/dynamo-diff/releases/tag/v0.1.0); VS Code extension 0.1.3 is published on [Marketplace](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff). [Installation instructions](INSTALL.md) cover both components. Python analyzer 0.1.1 is [published on PyPI](https://pypi.org/project/dynamo-diff/); its [publishing workflow and account configuration](PYPI_PUBLISHING.md) and [verified publication receipt](../artifacts/pypi-publication-0.1.1.json) are documented separately.
+Dynamo Diff 0.2.0 is available on [Marketplace](https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff), [PyPI](https://pypi.org/project/dynamo-diff/0.2.0/), and [GitHub Releases](https://github.com/Arnavsharma2/dynamo-diff/releases/tag/v0.2.0). The [publication receipt](../artifacts/marketplace-publication-0.2.0.json) identifies the validated Marketplace package. See the [installation instructions](INSTALL.md) and [PyPI publishing configuration](PYPI_PUBLISHING.md).
 
 Portfolio v1 has completed this checklist under the [approved scope audit](COMPLETION_AUDIT.md). The [delivery receipt](../artifacts/portfolio-v1-delivery.json) identifies its wheel, source archive and tested VSIX. Reviews are AI-reviewed; the user made independent human review optional. The native walkthrough is complete in the recorded demo profile.
 

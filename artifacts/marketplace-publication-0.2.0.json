@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-04T23:18:33.016116+00:00",
+  "status": "published_and_validated",
+  "marketplace_url": "https://marketplace.visualstudio.com/items?itemName=dynamo-diff.dynamo-diff",
+  "publisher_id": "dynamo-diff",
+  "extension_id": "dynamo-diff.dynamo-diff",
+  "version": "0.2.0",
+  "version_last_updated": "2026-12-04T23:17:43.273Z",
+  "source_commit": "63a28176fe0a1d1f495f0fc58f200c59e82c5f7e",
+  "ci_url": "https://github.com/Arnavsharma2/dynamo-diff/actions/runs/47444676415",
+  "package_sha256": "ac86f1e6e1950955e59b8eca078c3970d075f42cedbd690d9cd329128cbad7c3",
+  "package_bytes": 250821,
+  "public_download_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/dynamo-diff/vsextensions/dynamo-diff/0.2.0/vspackage",
+  "public_download_byte_match": true,
+  "public_listing_version_verified": true,
+  "icon_sha256": "d9ea109c86e528d60c3e1c903f1cb9bbbfb941aa6b3d48911c50edc89cecc580",
+  "icon_bytes": 235561,
+  "changed_entries_from_github_release_vsix": [
+    "extension/images/icon.png"
+  ]
+}
